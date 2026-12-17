@@ -13,5 +13,4 @@ if (pixelWidth !== 1024 || pixelHeight !== 1024) throw new Error('Artwork must b
 if (artworkBytes.byteLength > 1048576) throw new Error('Artwork exceeds the one MiB limit');
 fs.mkdirSync(renderFolder, { recursive: true });
 fs.writeFileSync(finalFrame, artworkBytes);
-process.stdout.write('Prepared valid robot-bread artwork at ' + finalFrame + '
 ');

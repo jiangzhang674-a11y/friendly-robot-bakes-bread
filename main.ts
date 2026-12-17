@@ -1,12 +1,12 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-const entryImage = path.resolve('friendly-robot-bakes-bread.png');
+const entryImage = new URL('./friendly-robot-bakes-bread.png', import.meta.url);
 const outputDirectory = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 const outputImage = path.join(outputDirectory, 'entry.png');
 const pngHeader = Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]);
 
-function readArtwork(filePath: string): Buffer {
+function readArtwork(filePath: URL): Buffer {
   const bytes = fs.readFileSync(filePath);
   if (!bytes.subarray(0, pngHeader.length).equals(pngHeader)) {
     throw new Error('The artwork must be a PNG file');
